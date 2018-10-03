@@ -1,4 +1,4 @@
-In this tutorial we will pick a random metagenome from [MGnify](https://www.ebi.ac.uk/metagenomics) and we will explore the functional fraction that has not been annotated.
+In this tutorial we will pick a random metagenome from [**MGnify**](https://www.ebi.ac.uk/metagenomics) and we will explore the functional fraction that has not been annotated.
 
 -   [Refining the unknown](#refining-the-unknown)
 -   [Exploring the non-annotated of the unannotated fraction](#exploring-the-non-annotated-of-the-unannotated-fraction)
@@ -144,7 +144,7 @@ $ mmseqs cluster test_noHit test_noHit_clu tmp -c 0.8 --cov-mode 0 --min-seq-id 
 
 > This is would the step where you would update our clusters with the new sequences using **[clusterupdate](https://github.com/soedinglab/MMseqs2/wiki#updating-a-database-clustering-using-mmseqs-clusterupdate)** and running our curation/annotation workflow
 
-Now that we just get our clusters, let's see how many clusters we have and the size:
+Let's see how many clusters we have and the size:
 
 ```bash
 $ mmseqs result2stats test_noHit test_noHit test_noHit_clu test_noHit_clu.sizes --stat linecount
