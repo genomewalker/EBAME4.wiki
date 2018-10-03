@@ -95,7 +95,7 @@ $ wc -l firsthits.tsv
 45660 firsthits.tsv
 ```
 
-As you can see 53% (45,660) of the ORFs that couldn't be annotated (84,919) they have a hit in our database. Let's see the distribution between the different categories:
+As you can see 53% (45,660) of the ORFs that couldn't be annotated (84,919) have a hit in our database. Let's see the distribution between the different categories:
 
 ```bash
 $ cut -f2 -d ';' firsthits.tsv | sort | uniq -c
@@ -113,7 +113,7 @@ $ wc -l matching_clusters.tsv
 36992 matching_clusters.tsv
 ```
 
-We will use this file to explore the environmental context where does clusters (specifically GUs and EUs) in R, but first let's see what is in the ORFs we were not able to assign in one of our clusters.
+We will use this file to explore the environmental context of these clusters (specifically GUs and EUs) in R, but first let's see what is in the ORFs we were not able to assign in one of our clusters.
 
 ## Exploring the non-annotated of the unannotated fraction
 
@@ -221,7 +221,7 @@ Let's take a look to three of the unannotated ORFs. Here are the parameters to u
 -   **HHblits** will run with 3 iterations and using the [**Uniclust**](https://uniclust.mmseqs.com/) database
 -   **Jackhmmer** will run with 3 iterations and using the [**UniprotKB**](https://www.uniprot.org/help/uniprotkb) database
 
-A reminder of the HHblits manual for understanding the results and select the potential remote hits:
+A reminder from the HHblits manual for understanding the results and select the potential remote hits:
 
 > Check probability and E-value: HHsearch and HHblits can detect homologous relationships far beyond the twilight zone, i.e., below 20% sequence identity. Sequence identity is therefore not an appropriate measure of relatedness anymore. The estimated probability of the template to be (at least partly) homologous to your query sequence is the most important criterion to decide whether a template HMM is actually homologous or just a high-scoring chance hit. When it is larger than 95%, say, the homology is nearly certain. Roughly speaking, one should give a hit serious consideration (i.e., check the other points in this list) whenever (1) the hit has > 50% probability, or (2) it has > 30% probability and is among the top three hits. The E-value is an alternative measure of statistical significance. It tells you how many chance hits with a score better than this would be expected if the database contained only hits unrelated to the query. At E-values below one, matches start to get marginally significant. Contrary to the probability, when calculating the E-value HHsearch and HHblits do not take into account the secondary structure similarity. Therefore, the probability is a more sensitive measure than the E-value.
 
