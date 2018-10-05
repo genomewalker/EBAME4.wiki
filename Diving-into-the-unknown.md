@@ -8,7 +8,7 @@ In this tutorial we will pick a random metagenome from [**MGnify**](https://www.
     -   [Third unannotated sequence](#third-unannotated-sequence)
 -   [Adding contextual data to the unknowns](#adding-contextual-data-to-the-unknowns)
 
-Let's go to [**MGnify**](https://www.ebi.ac.uk/metagenomics) and have a look at the study **[MGYS00002304](https://www.ebi.ac.uk/metagenomics/studies/MGYS00002304)** and the sample **[ERS614327](https://www.ebi.ac.uk/metagenomics/samples/)**
+Let's go to [**MGnify**](https://www.ebi.ac.uk/metagenomics) and have a look at the study **[MGYS00002304](https://www.ebi.ac.uk/metagenomics/studies/MGYS00002304)** and the sample **[ERS614327](https://www.ebi.ac.uk/metagenomics/samples/ERS614327)**
 
 > This projects explores the functional diversity and activity of rocky subseafloor microbial communities in hydrothermal vent systems. Samples were collected in 2013 from a number of low temperature diffuse fluid vents at Axial seamount, located in the northeast Pacific Ocean. Shotgun metagenomics and metatranscriptomics were performed on four diffuse vent samples. Previous work at this site determined the taxonomic structure and distribution of microbial communities in venting fluids, but the contribution and mechanisms of the different redox driven metabolisms and the impact these reactions have on vent chemical signatures have not been fully characterized. This study helps to determine the genetic potential and expression patterns of the largely uncharacterized subseafloor microbial community and shows how these patterns change across the complicated biogeochemical gradients of hydrothermal vent systems.
 >
@@ -48,13 +48,14 @@ $ mmseqs createdb OCRB01_FASTA_CDS_unannotated.faa.gz OCRB01_FASTA_CDS_unannotat
 $ mmseqs createdb cluster_consensus.fasta.gz cluster_cons_db
 ```
 
-Once the database is created, we will perform an iterative search, similar to a PSI-BLAST search using MMseqs2 with two iterations:
+Once the database is created, we will perform an iterative search, similar to a PSI-BLAST search using MMseqs2 with two iterations and an e-value cutoff of 1e-05:
 
 ```bash
 $ mmseqs search OCRB01_FASTA_CDS_unannotated_db cluster_cons_db results_db tmp -e 1e-05 --num-iterations 2
 ```
 
-> This would take around 8 minutes
+> This would take around 8 minutes  
+> **NOTE:** In a real world example we would use a more stringent threshold to assign a hit. We would use a combination of coverage and bitscore/e-value. The bitscore per column is a good alternative to evaluate the homology observed
 
 Let's see how many hits we get:
 
@@ -272,3 +273,7 @@ NQVRALLGVQNNEGSVAAIKSLTDQGLMQNDLSIADAFNILGDLSDISSVGNQRQQDRDNAIRV
 This cluster is an example of an **environmental unknown**, there are no clear homologies in any of the databases even we use very sensible methods that look for very remote homologies.
 
 ## Adding contextual data to the unknowns
+
+For this part we will use the contextual data and taxonomy to get some context of the clusters we have a hit.
+
+For this part we will use the code found here: \[[**R code**](https://raw.githubusercontent.com/genomewalker/EBAME4/master/r_tutorial/ebame4_r_tutorial.R)]\[[**Notebook**](https://htmlpreview.github.io/?https://raw.githubusercontent.com/genomewalker/EBAME4/master/r_tutorial/ebame4_r_tutorial.html)]
