@@ -63,7 +63,7 @@ Let's see how many hits we get:
 
 ```bash
 $ wc -l results_db
-1727417
+1291571
 ```
 
 MMseqs2 has a way to identify the best hit using an iteration within different sensitivity levels \[[**+info**](https://github.com/soedinglab/MMseqs2/wiki#how-to-find-the-best-hit-the-fastest-way)]. This takes a little longer and for the sake of time we will take a shortcut and get the first hit (ordered by e-value and bit score):
@@ -79,33 +79,33 @@ Next step is to export the results in a BLAST-like tabular format with **[conver
 ```bash
 $ mmseqs convertalis OCRB01_FASTA_CDS_unannotated_db cluster_cons_db firsthits_db firsthits.tsv --format-mode 2
 $ head firsthits.tsv
-ENA-OCRB01125456-OCRB01125456.1-metagenome-genome-assembly--contig:-NODE-125456-length-241-cov-1.10753_1        5115198;kwp;kwp_c_138134;kwp_sc_1       0.566   83      33      1       1       80      89      171     3.37E-26        106     80      182
-ENA-OCRB01151517-OCRB01151517.1-metagenome-genome-assembly--contig:-NODE-151517-length-222-cov-1.04192_1        15796456;gu;gu_c_278302;gu_sc_1 0.551   49      22      0       1       49      185     233     6.41E-09        54      49      233
-ENA-OCRB01170121-OCRB01170121.1-metagenome-genome-assembly--contig:-NODE-170121-length-210-cov-0.941935_1       9964903;gu;gu_c_412598;gu_sc_1  0.887   62      7       0       1       62      34      95      7.45E-30        115     70      95
-ENA-OCRB01034200-OCRB01034200.1-metagenome-genome-assembly--contig:-NODE-34200-length-383-cov-1.45427_2 31044474;k;HTH_AsnC-type;NA     0.433   30      17      0       1       30      26      55      9.25E-03        36      33      429
-ENA-OCRB01153721-OCRB01153721.1-metagenome-genome-assembly--contig:-NODE-153721-length-220-cov-1.39394_1        25631458;k;DALR_1__tRNA-synt_1d;NA      0.684   73      23      0       1       73      416     488     5.30E-28        110     73      638
-ENA-OCRB01106820-OCRB01106820.1-metagenome-genome-assembly--contig:-NODE-106820-length-256-cov-1.0995_1 1395605;k;DAGK_cat;NA   0.587   80      32      1       6       84      127     206     2.10E-25        104     85      250
-ENA-OCRB01102060-OCRB01102060.1-metagenome-genome-assembly--contig:-NODE-102060-length-260-cov-1.46341_1        25568887;kwp;kwp_c_228835;kwp_sc_23896  0.350   80      52      0       3       82      86      165     8.84E-07        50      86      196
-ENA-OCRB01098458-OCRB01098458.1-metagenome-genome-assembly--contig:-NODE-98458-length-264-cov-0.698565_1        8924309;gu;gu_c_52327;gu_sc_22538       0.920   88      7       0       1       88      95      182     1.01E-48        171     88      356
-ENA-OCRB01101445-OCRB01101445.1-metagenome-genome-assembly--contig:-NODE-101445-length-261-cov-1.02427_2        30408861;k;Glyphos_transf;NA    0.953   43      2       0       1       43      2       44      8.21E-21        88      43      373
-ENA-OCRB01043521-OCRB01043521.1-metagenome-genome-assembly--contig:-NODE-43521-length-347-cov-1.42808_1 24627654;gu;gu_c_16633;gu_sc_1  0.655   90      31      0       1       90      1       90      4.44E-31        120     90      128
+ENA-OCRB01100001-OCRB01100001.1-metagenome-genome-assembly--contig:-NODE-100001-length-262-cov-1.21739_1        4804894;gu;gu_c_166;gu_sc_1      0.471   53      28      0       5       57      38      90      8.96E-07        49      65      104
+ENA-OCRB01100144-OCRB01100144.1-metagenome-genome-assembly--contig:-NODE-100144-length-262-cov-1.02415_1        8740046;k;PHP;NA 0.434   99      40      2       4       86      178     276     1.76E-18        84      87      463
+ENA-OCRB01100336-OCRB01100336.1-metagenome-genome-assembly--contig:-NODE-100336-length-262-cov-1.01932_1        30495245;kwp;kwp_c_286682;kwp_sc_1       0.470   85      45      0       1       85      16      100     5.07E-16        77      86       144
+ENA-OCRB01100407-OCRB01100407.1-metagenome-genome-assembly--contig:-NODE-100407-length-262-cov-0.990338_1       29966279;kwp;kwp_c_147210;kwp_sc_1       0.528   53      23      1       2       52      274     326     3.52E-12        64      52       340
+ENA-OCRB01100549-OCRB01100549.1-metagenome-genome-assembly--contig:-NODE-100549-length-262-cov-0.917874_1       9906884;gu;gu_c_111879;gu_sc_1   0.666   30      10      0       1       30      2       31      2.55E-06        46      30      78
+ENA-OCRB01112510-OCRB01112510.1-metagenome-genome-assembly--contig:-NODE-112510-length-251-cov-1.56633_1        5093387;gu;gu_c_604;gu_sc_1      0.815   65      5       1       2       59      13      77      2.60E-20        87      59      169
+ENA-OCRB01112675-OCRB01112675.1-metagenome-genome-assembly--contig:-NODE-112675-length-251-cov-1.25_1   67404;gu;gu_c_42885;gu_sc_1      0.784   88      14      1       1       83      238     325     5.27E-37        137     83      396
+ENA-OCRB01112892-OCRB01112892.1-metagenome-genome-assembly--contig:-NODE-112892-length-251-cov-1.08163_1        6599762;kwp;kwp_c_196728;kwp_sc_1        0.465   88      42      2       1       83      392     479     1.70E-16        78      83       520
+ENA-OCRB01112961-OCRB01112961.1-metagenome-genome-assembly--contig:-NODE-112961-length-251-cov-1.08163_1        21017928;kwp;kwp_c_2675;kwp_sc_1 0.576   78      33      0       1       78      22      99      1.48E-22        95      83      185
+ENA-OCRB01113171-OCRB01113171.1-metagenome-genome-assembly--contig:-NODE-113171-length-251-cov-1_1      24038371;k;DHH;N0.769    78      18      0       3       80      252     329     1.33E-32        124     83      367
 ```
 
 Let's count how many unannotated ORFs have a hit to our database:
 
 ```bash
 $ wc -l firsthits.tsv
-45660 firsthits.tsv
+39376 firsthits.tsv
 ```
 
-As you can see 53% (45,660) of the ORFs that couldn't be annotated (84,919) have a hit in our database. Let's see the distribution between the different categories:
+As you can see 46% (39,376) of the ORFs that couldn't be annotated (84,919) have a hit in our database. Let's see the distribution between the different categories:
 
 ```bash
 $ cut -f2 -d ';' firsthits.tsv | sort | uniq -c
-  760 eu
-16609 gu
-15337 k
-12954 kwp
+  669 eu
+14851 gu
+12394 k
+11462 kwp
 ```
 
 Let's extract the clusters that had a match:
@@ -113,30 +113,27 @@ Let's extract the clusters that had a match:
 ```bash
 $ awk '!seen[$2]++{gsub(";","\t",$2); print $2}' firsthits.tsv  > matching_clusters.tsv
 $ wc -l matching_clusters.tsv
-36992 matching_clusters.tsv
+31833 matching_clusters.tsv
 ```
 
-We will use this file to explore the environmental context of these clusters (specifically GUs and EUs) in R, but first let's see what is in the ORFs we were not able to assign in one of our clusters.
+We will use this file to explore the environmental context of these clusters (specifically GUs and EUs) in R, but first, let's see what is in the ORFs we were not able to assign in one of our clusters.
 
 ## Exploring the non-annotated of the unannotated fraction
 
-We still have a 47% of the unannotated ORFs that didn't have a hit in our DB, let's have a look what's going on...
+We still have 54% of the unannotated ORFs that didn't have a hit in our DB, let's have a look at what's going on...
 
 First we are going to get the sequences that didn't have a hit:
 
 ```bash
 $ awk '$3==1 {print $1}' results_db.index >  noHitSeqList
 $ wc -l  noHitSeqList
-39259 noHitSeqList
+45543 noHitSeqList
 ```
 
-In total we have 39,259 ORFs without a hit, let's create a database that only contains these ORFs with the **createsubdb** command and a little bit of bash magic:
+In total we have 45,543 ORFs without a hit, let's create a database that only contains these ORFs with the **createsubdb** command and a little bit of bash magic:
 
 ```bash
 $ mmseqs createsubdb noHitSeqList OCRB01_FASTA_CDS_unannotated_db test_noHit
-$ mmseqs createsubdb noHitSeqList OCRB01_FASTA_CDS_unannotated_db_h test_noHit_h
-
-$ join -1 1 -2 1 <(sort -k1,1 noHitSeqList) <(sort -k1,1 OCRB01_FASTA_CDS_unannotated_db.lookup) | sort -k1,1V > test_noHit.lookup
 ```
 
 Now that we have our _subdb_ we can cascade cluster it at 30% and explore the newly created clusters
@@ -144,56 +141,57 @@ Now that we have our _subdb_ we can cascade cluster it at 30% and explore the ne
 ```bash
 $ mmseqs cluster test_noHit test_noHit_clu tmp -c 0.8 --cov-mode 0 --min-seq-id 0.3 -s 5
 ```
+First we will export the cluster results:
+```
+$ mmseqs createtsv test_noHit test_noHit test_noHit_clu test_noHit_clu.tsv
+```
 
 > This is would the step where you would update our clusters with the new sequences using **[clusterupdate](https://github.com/soedinglab/MMseqs2/wiki#updating-a-database-clustering-using-mmseqs-clusterupdate)** and running our curation/annotation workflow
 
 Let's see how many clusters we have and the size:
 
 ```bash
-$ mmseqs result2stats test_noHit test_noHit test_noHit_clu test_noHit_clu.sizes --stat linecount
-wc -l test_noHit_clu.sizes
-38411 test_noHit_clu.sizes
+$ cut -f1 test_noHit_clu.tsv | sort | uniq -c | awk '{print $2"\t"$1}' > test_noHit_clu.sizes
+$ wc -l test_noHit_clu.sizes
+44266 test_noHit_clu.sizes
 ```
 
-Wow, after clustering down to 30% of similarity we still have **38,411** clusters... Let's check the cluster size distribution:
+Wow, after clustering down to 30% of similarity we still have **44,266** clusters... Let's check the cluster size distribution:
 
 ```bash
-$ tr -d '\0' < test_noHit_clu.sizes | sort -n | uniq -c
-
-37738 1
-  563 2
-   82 3
-   13 4
-    6 5
-    4 6
-    1 7
-    1 8
-    2 9
-    1 10
+$ cut -f2 test_noHit_clu.sizes | sort -n | uniq -c
+  43338 1
+    778 2
+    100 3
+     23 4
+      8 5
+      4 6
+      1 7
+      2 8
+      2 9
+      1 10
+      1 13
+      1 18
+      1 44
+      1 67
 ```
 
-As you can see most of the clusters we were not able to annotate using our database are **singletons**. As we are only analysing one sample (and we don't have any abundance information) is difficult to assess if they are a real or just artefacts (we can look at the protein disorder, amino acid distribution).
+As you can see most of the clusters we were not able to annotate using our database are **singletons**. As we are only analyzing one sample (and we don't have any abundance information) is difficult to assess if they are a real or just artifacts (we can look at the protein disorder, amino acid distribution).
 
 The next step is to dig into the clusters we were not able to find any homology with the profile search.
 
-First we will export the cluster results and add the number of sequences in each cluster:
-
-```bash
-$ mmseqs createtsv test_noHit test_noHit test_noHit_clu test_noHit_clu.tsv
-$ cut -f1 test_noHit_clu.tsv | sort | uniq -c > test_noHit_clu_sizes.tsv
-```
-
-And then we will create consensus sequences and representative sequences for each cluster.
+We will create consensus sequences and representative sequences for each cluster.
 
 ```bash
 $ mmseqs result2profile test_noHit test_noHit test_noHit_clu test_noHit_profiles
-$ mmseqs result2flat test_noHit test_noHit test_noHit_profiles_consensus test_noHit_cons.fasta
+$ mmseqs profile2consensus test_noHit_profiles test_noHit_profile_consensus
+$ mmseqs result2flat test_noHit test_noHit test_noHit_profile_consensus test_noHit_cons.fasta
 
 $ mmseqs result2repseq test_noHit test_noHit_clu test_noHit_clu_rep
 $ mmseqs result2flat test_noHit test_noHit test_noHit_clu_rep test_noHit_rep.fasta
 ```
 
-> In this case we will use the representative sequences because the clusters are very tiny. In a real world example with multiple samples and larger clusters one would prefer to use the consensus sequences
+> In this case, we will use the representative sequences because the clusters are very tiny. In a real-world example with multiple samples and larger clusters one would prefer to use the consensus sequences
 
 ## Exploring for remote homologies
 
@@ -204,17 +202,26 @@ In order to dig deeper on those ORFs that we cannot annotate we will use [**Jack
 First we will identify some ORF clusters that have a certain size in contigs with a length larger than 300bp:
 
 ```bash
-$ awk '$1>=4{split($0,a,"-"); if (a[12] >= 300){print $0}}' test_noHit_clu_sizes.tsv | sort -k1n
+$ awk '$2>=4{split($1,a,"-"); if (a[12] >= 300){print $0}}' test_noHit_clu.sizes | sort -k2,2rn
 
-*9 ENA-OCRB01017322-OCRB01017322.1-metagenome-genome-assembly--contig:-NODE-17322-length-513-cov-3.52402_1
-6 ENA-OCRB01014802-OCRB01014802.1-metagenome-genome-assembly--contig:-NODE-14802-length-552-cov-0.995976_2
-6 ENA-OCRB01046301-OCRB01046301.1-metagenome-genome-assembly--contig:-NODE-46301-length-338-cov-12.371_1
-4 ENA-OCRB01000480-OCRB01000480.1-metagenome-genome-assembly--contig:-NODE-480-length-2263-cov-12.3383_1
-4 ENA-OCRB01006694-OCRB01006694.1-metagenome-genome-assembly--contig:-NODE-6694-length-795-cov-1.73919_2
-*4 ENA-OCRB01014407-OCRB01014407.1-metagenome-genome-assembly--contig:-NODE-14407-length-558-cov-74.0139_1
-4 ENA-OCRB01022547-OCRB01022547.1-metagenome-genome-assembly--contig:-NODE-22547-length-456-cov-2.61845_1
-*4 ENA-OCRB01030292-OCRB01030292.1-metagenome-genome-assembly--contig:-NODE-30292-length-402-cov-29.9222_1
-4 ENA-OCRB01053066-OCRB01053066.1-metagenome-genome-assembly--contig:-NODE-53066-length-320-cov-6.59623_1
+ENA-OCRB01017322-OCRB01017322.1-metagenome-genome-assembly--contig:-NODE-17322-length-513-cov-3.52402_1 9
+ENA-OCRB01012573-OCRB01012573.1-metagenome-genome-assembly--contig:-NODE-12573-length-594-cov-2.09833_1 7
+ENA-OCRB01014802-OCRB01014802.1-metagenome-genome-assembly--contig:-NODE-14802-length-552-cov-0.995976_2        6
+ENA-OCRB01046301-OCRB01046301.1-metagenome-genome-assembly--contig:-NODE-46301-length-338-cov-12.371_1  6
+ENA-OCRB01004241-OCRB01004241.1-metagenome-genome-assembly--contig:-NODE-4241-length-973-cov-9.49782_1  5
+ENA-OCRB01026078-OCRB01026078.1-metagenome-genome-assembly--contig:-NODE-26078-length-428-cov-5.05094_1 5
+ENA-OCRB01000053-OCRB01000053.1-metagenome-genome-assembly--contig:-NODE-53-length-7735-cov-64.9694_2   4
+ENA-OCRB01000391-OCRB01000391.1-metagenome-genome-assembly--contig:-NODE-391-length-2423-cov-12.8792_1  4
+ENA-OCRB01001758-OCRB01001758.1-metagenome-genome-assembly--contig:-NODE-1758-length-1405-cov-1.67407_2 4
+ENA-OCRB01003706-OCRB01003706.1-metagenome-genome-assembly--contig:-NODE-3706-length-1031-cov-6.43648_2 4
+ENA-OCRB01006694-OCRB01006694.1-metagenome-genome-assembly--contig:-NODE-6694-length-795-cov-1.73919_2  4
+ENA-OCRB01009106-OCRB01009106.1-metagenome-genome-assembly--contig:-NODE-9106-length-688-cov-1.57504_2  4
+ENA-OCRB01022547-OCRB01022547.1-metagenome-genome-assembly--contig:-NODE-22547-length-456-cov-2.61845_1 4
+ENA-OCRB01030937-OCRB01030937.1-metagenome-genome-assembly--contig:-NODE-30937-length-399-cov-1.4564_1  4
+ENA-OCRB01036439-OCRB01036439.1-metagenome-genome-assembly--contig:-NODE-36439-length-373-cov-1.94969_1 4
+ENA-OCRB01046983-OCRB01046983.1-metagenome-genome-assembly--contig:-NODE-46983-length-336-cov-27.8221_1 4
+ENA-OCRB01050814-OCRB01050814.1-metagenome-genome-assembly--contig:-NODE-50814-length-326-cov-1.18819_1 4
+ENA-OCRB01053066-OCRB01053066.1-metagenome-genome-assembly--contig:-NODE-53066-length-320-cov-6.59623_1 4
 ```
 
 We will select few of the sequences to explore the limitations of our database and approach. The main limiting factor is the coverage that we have in terms of different environments, if you remember, this metagenome comes from **hydrothermal vent systems**.
@@ -231,7 +238,7 @@ A reminder from the HHblits manual for understanding the results and select the 
 ## First unannotated sequence
 
 ```bash
-$ grep -A1 'ENA-OCRB01017322-OCRB01017322.1-metagenome-genome-assembly--contig:-NODE-17322-length-513-cov-3.52402_1' test_noHit_rep.fasta
+$ grep -w -A1 'ENA-OCRB01017322-OCRB01017322.1-metagenome-genome-assembly--contig:-NODE-17322-length-513-cov-3.52402_1' test_noHit_rep.fasta
 
 >ENA-OCRB01017322-OCRB01017322.1-metagenome-genome-assembly--contig:-NODE-17322-length-513-cov-3.52402_1
 TMSKLMIKDLNEAQSMDHAAMSAVRGGLTVGAMTFAADQSQTIGGPGSANVGNTTAVNAATFAPSTSLTEVSPISYTEMDMATLTNVANTGVSFA
@@ -246,10 +253,10 @@ This example shows a cluster that is missing in our database and in case we woul
 ## Second unannotated sequence
 
 ```bash
-$ grep -A1 'ENA-OCRB01014407-OCRB01014407.1-metagenome-genome-assembly--contig:-NODE-14407-length-558-cov-74.0139_1' test_noHit_rep.fasta
+$ grep -w -A1 'ENA-OCRB01012573-OCRB01012573.1-metagenome-genome-assembly--contig:-NODE-12573-length-594-cov-2.09833_1' test_noHit_rep.fasta
 
->ENA-OCRB01014407-OCRB01014407.1-metagenome-genome-assembly--contig:-NODE-14407-length-558-cov-74.0139_1
-IATVVAATSASAFMHDNNNGWGGNNMGPFSGGNNWGPMTGGNNMGPFMGGSNAGPFSGGQNMGPFGGGSNAGPFSGAQNWGPFQGGNNWLNNTDFGTKFNTSNKTDSNASGAADGSASGSGDANAKGVADAYAKGVADAQAQAQADAYAKGYADAQASGTASSDDAAK
+>ENA-OCRB01012573-OCRB01012573.1-metagenome-genome-assembly--contig:-NODE-12573-length-594-cov-2.09833_1
+MPLYKYLLSSLLFLTSSVVFAAGYSLPNNQWRIISLPANPGASNTVEAIFGNEPLKPQQYKTHWIIYTYHPESKGYDAPLELNSTLKQG
 ```
 
 > **HHBLITS** results: [**here**](https://toolkit.tuebingen.mpg.de/#/jobs/8756404)  
@@ -261,11 +268,10 @@ Another example of the limitations of our database and the importance of having 
 ## Third unannotated sequence
 
 ```bash
-$ grep -A1 'ENA-OCRB01030292-OCRB01030292.1-metagenome-genome-assembly--contig:-NODE-30292-length-402-cov-29.9222_1' test_noHit_rep.fasta
+$ grep -w -A1 'ENA-OCRB01014802-OCRB01014802.1-metagenome-genome-assembly--contig:-NODE-14802-length-552-cov-0.995976_2 ' test_noHit_rep.fasta
 
->ENA-OCRB01030292-OCRB01030292.1-metagenome-genome-assembly--contig:-NODE-30292-length-402-cov-29.9222_1
-PLSVDDATALLKDVTNNANLIAHLTYGNQIVTPLTVDHILQLMNGVATHNRSWVITNLVNKNLMPSDLTP
-NQVRALLGVQNNEGSVAAIKSLTDQGLMQNDLSIADAFNILGDLSDISSVGNQRQQDRDNAIRV
+>ENA-OCRB01014802-OCRB01014802.1-metagenome-genome-assembly--contig:-NODE-14802-length-552-cov-0.995976_2
+PIATYIGEFDHYTHTSSLEVGEINPDIKDAKNLICCFGKVLPKPEILAVRPRAIGVAEMENSFVVSFLEAPNPDANAAMEKWAKGIVS
 ```
 
 > **HHBLITS** results: [**here**](https://toolkit.tuebingen.mpg.de/#/jobs/7453964)  
