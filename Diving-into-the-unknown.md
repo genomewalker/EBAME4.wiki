@@ -26,7 +26,7 @@ We will create a new folder for the tutorial where we will run all the analyses:
 ```bash
 $ cd ~/data/mydatalocal
 $ mkdir EBAME4_unknowns
-$ cd  EBAME4_unknowns
+$ cd EBAME4_unknowns
 ```
 
 Time to get the [**ORFs**](https://www.ebi.ac.uk/metagenomics/analyses/MGYA00153302#download) that couldn't be annotated by MGnify
