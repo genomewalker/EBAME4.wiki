@@ -24,6 +24,7 @@ In total the pipeline identified 207,375 CDS and was able to assign a function t
 We will create a new folder for the tutorial where we will run all the analyses:
 
 ```bash
+$ cd ~/data/mydatalocal
 $ mkdir EBAME4_unknowns
 $ cd  EBAME4_unknowns
 ```
