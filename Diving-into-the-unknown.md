@@ -224,61 +224,76 @@ ENA-OCRB01050814-OCRB01050814.1-metagenome-genome-assembly--contig:-NODE-50814-l
 ENA-OCRB01053066-OCRB01053066.1-metagenome-genome-assembly--contig:-NODE-53066-length-320-cov-6.59623_1 4
 ```
 
-We will select few of the sequences to explore the limitations of our database and approach. The main limiting factor is the coverage that we have in terms of different environments, if you remember, this metagenome comes from **hydrothermal vent systems**.
+We will select a few of the sequences to explore the limitations of our database and approach. The main limiting factor is the coverage that we have in terms of different environments, if you remember, this metagenome comes from **hydrothermal vent systems**.
 
-Let's take a look to three of the unannotated ORFs. Here are the parameters to use in HHblits and Jackhmmer:
+```
+$ grep -A1 -w -f <(awk '$2>=4{split($1,a,"-"); if (a[12] >= 300){print $0}}' test_noHit_clu.sizes | sort -k2,2rn | cut -f1) test_noHit_rep.fasta
+
+>ENA-OCRB01030937-OCRB01030937.1-metagenome-genome-assembly--contig:-NODE-30937-length-399-cov-1.4564_1
+QSLIKVTKTLTSPITGEVTITEQYLMANFKTTAREFHQKILQHWRVETYHYHLDMLTEEDNHIAYKEPFSIAILRSFTVNLYQLFLNANKDKKVLPTGKTIMADIKRACHYRDDFSAELFEIEYAS
+--
+>ENA-OCRB01009106-OCRB01009106.1-metagenome-genome-assembly--contig:-NODE-9106-length-688-cov-1.57504_2
+MYSVKVEKECGCFKRSGMKVQQSFNNKEEALIEAKEMAEEMNEAFCKKHNFNVAENGNEMLIQVTANKQ
+--
+>ENA-OCRB01036439-OCRB01036439.1-metagenome-genome-assembly--contig:-NODE-36439-length-373-cov-1.94969_1
+RYDRKELEHDLQQGVGYWITQITESEATLKMPVGSVAGFDPFSIPVAPPAEGGSTRWNMLGHPLEASVKFSDYRIKTSSGGCIGQGCDPTKAEEETVLHNEIWRYKDGVYQKVFGDTLLSPWDG
+--
+>ENA-OCRB01026078-OCRB01026078.1-metagenome-genome-assembly--contig:-NODE-26078-length-428-cov-5.05094_1
+GVKRQGELTKYLIKNQLIESSISIDKAVDLLNTVTRDRDRHKVINELTKGNRLPKMSTAKQVTDLLHTQGEQKWYQSEYLGAIRALVAKDLIPNNLTTDEVLSIVHSLSDYELRGEFPKNWRENAIRSLINAKNPVIKTPIN
+--
+>ENA-OCRB01046983-OCRB01046983.1-metagenome-genome-assembly--contig:-NODE-46983-length-336-cov-27.8221_1
+LEGMMVDFDEIDTESGYGFIFMNPNDPSYEPPEESEAPSKS
+--
+>ENA-OCRB01050814-OCRB01050814.1-metagenome-genome-assembly--contig:-NODE-50814-length-326-cov-1.18819_1
+MMLTHFLNNTLMELKNIIKLTNDDIYDIKHAQHEAQFERSATKVECITKFEHNKSILD
+--
+>ENA-OCRB01022547-OCRB01022547.1-metagenome-genome-assembly--contig:-NODE-22547-length-456-cov-2.61845_1
+MADSLILLPDIAIDQFLPIFVESTLVLVFGVGYAAVITLAKMGYLSKKWIPVGYLFWALQTYFLYDFAMLIQSNNFTLKVLMVTMVAYLFIPHLYFH
+--
+>ENA-OCRB01046301-OCRB01046301.1-metagenome-genome-assembly--contig:-NODE-46301-length-338-cov-12.371_1
+MNNFASKYAAFVVANRKVILALMAAFTLFMGYFVQFLDIRNDPDTLLPESNRYVATNAYGEQKFGFGNIMVV
+--
+>ENA-OCRB01006694-OCRB01006694.1-metagenome-genome-assembly--contig:-NODE-6694-length-795-cov-1.73919_2
+MKYCKNFYQIKSNSEIFERLKAEREKVGYYNLPYQETAEIKDYAKS
+--
+>ENA-OCRB01004241-OCRB01004241.1-metagenome-genome-assembly--contig:-NODE-4241-length-973-cov-9.49782_1
+TYASDIDLKIVGKAGATSATVDLEFLTTGEGTATVVDASDTNAVSVTTVGSNSNFVKNAYISTNIAGANIKVGDWYGSDSLLGNGTNDNTEGLSVDYTMSGVKVQYEAQGASDSVTVSGTVGGVAISHEIFDDSTDTKFSGSAAGVAITYRKMDNDTDSKDASSLEVSTAVSGVTVSYAKVDRNAAGNSDAFFGEFAGDTKFTDATGFALSTSVAGNKVTFKSLDIDNVDTNKVIVSRPLAGGTFEATFADKDGAASSVDLELKVSF
+--
+>ENA-OCRB01000053-OCRB01000053.1-metagenome-genome-assembly--contig:-NODE-53-length-7735-cov-64.9694_2
+MKTLVQAVAIATVVAATSASAFFGNNNNGWGGNNSNWGPFNGGNNMGPFGGGSNMGPFNGGSNAGPFSGGNNFGPFGGGSNMGPMNGAQNWGPFQGGNNWMNNTDFGLKFDTKNSTDTNASGAADGSASGTGDANASGTADAYAKGVADATAKGQADAYAKGYADAMASATGSNAPAAAK
+--
+>ENA-OCRB01053066-OCRB01053066.1-metagenome-genome-assembly--contig:-NODE-53066-length-320-cov-6.59623_1
+MNNFASKYAAFVVANRKVILALMAAFTLFMGY
+--
+>ENA-OCRB01003706-OCRB01003706.1-metagenome-genome-assembly--contig:-NODE-3706-length-1031-cov-6.43648_2
+MFEPFTDVVPSFFGWLNQGPMTLTIFLHTVIVLPMFWIYKQEKARLESEA
+--
+>ENA-OCRB01001758-OCRB01001758.1-metagenome-genome-assembly--contig:-NODE-1758-length-1405-cov-1.67407_2
+NFSPVTNIGEASGINYTDLDIASLTNVQSSGVSL
+--
+>ENA-OCRB01014802-OCRB01014802.1-metagenome-genome-assembly--contig:-NODE-14802-length-552-cov-0.995976_2
+PIATYIGEFDHYTHTSSLEVGEINPDIKDAKNLICCFGKVLPKPEILAVRPRAIGVAEMENSFVVSFLEAPNPDANAAMEKWAKGIVS
+--
+>ENA-OCRB01012573-OCRB01012573.1-metagenome-genome-assembly--contig:-NODE-12573-length-594-cov-2.09833_1
+MPLYKYLLSSLLFLTSSVVFAAGYSLPNNQWRIISLPANPGASNTVEAIFGNEPLKPQQYKTHWIIYTYHPESKGYDAPLELNSTLKQG
+--
+>ENA-OCRB01000391-OCRB01000391.1-metagenome-genome-assembly--contig:-NODE-391-length-2423-cov-12.8792_1
+MTDQINKTRTLFAVFIMVLLMIATRGHTN
+--
+>ENA-OCRB01017322-OCRB01017322.1-metagenome-genome-assembly--contig:-NODE-17322-length-513-cov-3.52402_1
+TMSKLMIKDLNEAQSMDHAAMSAVRGGLTVGAMTFAADQSQTIGGPGSANVGNTTAVNAATFAPSTSLTEVSPISYTEMDMATLTNVANTGVSFA
+```
+
+Let's take a look at a few of the unannotated ORFs. Here are the parameters to use in HHblits and Jackhmmer:
 
 -   **HHblits** will run with 3 iterations and using the [**Uniclust**](https://uniclust.mmseqs.com/) database
 -   **Jackhmmer** will run with 3 iterations and using the [**UniprotKB**](https://www.uniprot.org/help/uniprotkb) database
 
 A reminder from the HHblits manual for understanding the results and select the potential remote hits:
 
-> Check probability and E-value: HHsearch and HHblits can detect homologous relationships far beyond the twilight zone, i.e., below 20% sequence identity. Sequence identity is therefore not an appropriate measure of relatedness anymore. The estimated probability of the template to be (at least partly) homologous to your query sequence is the most important criterion to decide whether a template HMM is actually homologous or just a high-scoring chance hit. When it is larger than 95%, say, the homology is nearly certain. Roughly speaking, one should give a hit serious consideration (i.e., check the other points in this list) whenever (1) the hit has > 50% probability, or (2) it has > 30% probability and is among the top three hits. The E-value is an alternative measure of statistical significance. It tells you how many chance hits with a score better than this would be expected if the database contained only hits unrelated to the query. At E-values below one, matches start to get marginally significant. Contrary to the probability, when calculating the E-value HHsearch and HHblits do not take into account the secondary structure similarity. Therefore, the probability is a more sensitive measure than the E-value.
+> Check probability and E-value: HHsearch and HHblits can detect homologous relationships far beyond the twilight zone, i.e., below 20% sequence identity. Sequence identity is therefore not an appropriate measure of relatedness anymore. The estimated probability of the template to be (at least partly) homologous to your query sequence is the most important criterion to decide whether a template HMM is actually homologous or just a high-scoring chance hit. When it is larger than 95%, say, the homology is nearly certain. Roughly speaking, one should give a hit serious consideration (i.e., check the other points in this list) whenever (1) the hit has > 50% probability, or (2) it has > 30% probability and is among the top three hits. The E-value is an alternative measure of statistical significance. It tells you how many chances hits with a score better than this would be expected if the database contained only hits unrelated to the query. At E-values below one, matches start to get marginally significant. Contrary to the probability, when calculating the E-value HHsearch and HHblits do not take into account the secondary structure similarity. Therefore, the probability is a more sensitive measure than the E-value.
 
-## First unannotated sequence
-
-```bash
-$ grep -w -A1 'ENA-OCRB01017322-OCRB01017322.1-metagenome-genome-assembly--contig:-NODE-17322-length-513-cov-3.52402_1' test_noHit_rep.fasta
-
->ENA-OCRB01017322-OCRB01017322.1-metagenome-genome-assembly--contig:-NODE-17322-length-513-cov-3.52402_1
-TMSKLMIKDLNEAQSMDHAAMSAVRGGLTVGAMTFAADQSQTIGGPGSANVGNTTAVNAATFAPSTSLTEVSPISYTEMDMATLTNVANTGVSFA
-```
-
-> **HHBLITS** results: [**here**](https://toolkit.tuebingen.mpg.de/#/jobs/2068744)  
-> **Jackhmmer**  results: [**here**](https://www.ebi.ac.uk/Tools/hmmer//results/7B1998A0-C54B-11E8-8D7E-ACFCDBC3747A.3/score)  
-> **Blastp** results: [**here**](https://blast.ncbi.nlm.nih.gov/Blast.cgi?CMD=Get&RID=V3K1G1UH015)
-
-This example shows a cluster that is missing in our database and in case we would update our DB it would be classified as **genomic unknown**
-
-## Second unannotated sequence
-
-```bash
-$ grep -w -A1 'ENA-OCRB01012573-OCRB01012573.1-metagenome-genome-assembly--contig:-NODE-12573-length-594-cov-2.09833_1' test_noHit_rep.fasta
-
->ENA-OCRB01012573-OCRB01012573.1-metagenome-genome-assembly--contig:-NODE-12573-length-594-cov-2.09833_1
-MPLYKYLLSSLLFLTSSVVFAAGYSLPNNQWRIISLPANPGASNTVEAIFGNEPLKPQQYKTHWIIYTYHPESKGYDAPLELNSTLKQG
-```
-
-> **HHBLITS** results: [**here**](https://toolkit.tuebingen.mpg.de/#/jobs/8756404)  
-> **Jackhmmer**  results: [**here**](https://www.ebi.ac.uk/Tools/hmmer/results/9604472E-C53B-11E8-81AA-E1FBDBC3747A.2/score)  
-> **Blastp** results: [**here**](https://blast.ncbi.nlm.nih.gov/Blast.cgi?CMD=Get&VIEW_RESULTS=FromRes&RID=V3CGA9B3014&UNIQ_OBJ_NAME=A_SearchResults_1g6qrK_2ccD_dvuLMePo3sj_GTXQl_12pd7u&QUERY_INDEX=0)
-
-Another example of the limitations of our database and the importance of having specific databases. Have a look at Mick Watson's [**behind the paper article**](https://naturemicrobiologycommunity.nature.com/users/83344-mick-watson/posts/30668-microbiome-2-0-or-what-to-do-when-you-have-no-hits-to-public-databases)  (**[Stewart et al. 2018](https://www.nature.com/articles/s41467-018-03317-6?WT.mc_id=COM_NComms_1802_Watson)**). Our workflow would classify this cluster as **genomic unknown**
-
-## Third unannotated sequence
-
-```bash
-$ grep -w -A1 'ENA-OCRB01014802-OCRB01014802.1-metagenome-genome-assembly--contig:-NODE-14802-length-552-cov-0.995976_2 ' test_noHit_rep.fasta
-
->ENA-OCRB01014802-OCRB01014802.1-metagenome-genome-assembly--contig:-NODE-14802-length-552-cov-0.995976_2
-PIATYIGEFDHYTHTSSLEVGEINPDIKDAKNLICCFGKVLPKPEILAVRPRAIGVAEMENSFVVSFLEAPNPDANAAMEKWAKGIVS
-```
-
-> **HHBLITS** results: [**here**](https://toolkit.tuebingen.mpg.de/#/jobs/7453964)  
-> **Jackhmmer**  results: [**here**](https://www.ebi.ac.uk/Tools/hmmer/results/D81B8DE0-C54D-11E8-9F41-1E0CE976C163/score)  
-> **Blastp** results: [**here**](https://blast.ncbi.nlm.nih.gov/Blast.cgi?CMD=Get&RID=V3M8MWZB015)
-
-This cluster is an example of an **environmental unknown**, there are no clear homologies in any of the databases even we use very sensible methods that look for very remote homologies.
+Any interesting findings?
 
 ## Adding contextual data to the unknowns
 
