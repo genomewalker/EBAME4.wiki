@@ -57,7 +57,7 @@ $ mmseqs search OCRB01_FASTA_CDS_unannotated_db cluster_cons_db results_db tmp -
 ```
 
 > This would take around 8 minutes  
-> **NOTE:** In a real world example we would use a more stringent threshold to assign a hit. We would use a combination of coverage and bitscore/e-value. The bitscore per column is a good alternative to evaluate the homology observed
+> **NOTE:** In a real-world example we would use a more stringent threshold to assign a hit. We would use a combination of coverage and bitscore/e-value. The bitscore per column is a good alternative to evaluate the homology observed
 
 Let's see how many hits we get:
 
@@ -176,7 +176,7 @@ $ cut -f2 test_noHit_clu.sizes | sort -n | uniq -c
       1 67
 ```
 
-As you can see most of the clusters we were not able to annotate using our database are **singletons**. As we are only analyzing one sample (and we don't have any abundance information) is difficult to assess if they are a real or just artifacts (we can look at the protein disorder, amino acid distribution).
+As you can see most of the clusters we were not able to annotate using our database are **singletons**. As we are only analyzing one sample (and we don't have any abundance information) is difficult to assess if they are real or just artifacts (we can look at the protein disorder, amino acid distribution).
 
 The next step is to dig into the clusters we were not able to find any homology with the profile search.
 
@@ -263,7 +263,7 @@ MPLYKYLLSSLLFLTSSVVFAAGYSLPNNQWRIISLPANPGASNTVEAIFGNEPLKPQQYKTHWIIYTYHPESKGYDAPL
 > **Jackhmmer**  results: [**here**](https://www.ebi.ac.uk/Tools/hmmer/results/9604472E-C53B-11E8-81AA-E1FBDBC3747A.2/score)  
 > **Blastp** results: [**here**](https://blast.ncbi.nlm.nih.gov/Blast.cgi?CMD=Get&VIEW_RESULTS=FromRes&RID=V3CGA9B3014&UNIQ_OBJ_NAME=A_SearchResults_1g6qrK_2ccD_dvuLMePo3sj_GTXQl_12pd7u&QUERY_INDEX=0)
 
-Another example of the limitations of our database and the importance of having specific databases. Have a look at Mick Watson's [**behind the paper article**](https://naturemicrobiologycommunity.nature.com/users/83344-mick-watson/posts/30668-microbiome-2-0-or-what-to-do-when-you-have-no-hits-to-public-databases)  (**[Stewart et al. 2018](https://www.nature.com/articles/s41467-018-03317-6?WT.mc_id=COM_NComms_1802_Watson)**). Our workflow would classify this cluster as **genomic unknonw**
+Another example of the limitations of our database and the importance of having specific databases. Have a look at Mick Watson's [**behind the paper article**](https://naturemicrobiologycommunity.nature.com/users/83344-mick-watson/posts/30668-microbiome-2-0-or-what-to-do-when-you-have-no-hits-to-public-databases)  (**[Stewart et al. 2018](https://www.nature.com/articles/s41467-018-03317-6?WT.mc_id=COM_NComms_1802_Watson)**). Our workflow would classify this cluster as **genomic unknown**
 
 ## Third unannotated sequence
 
@@ -282,7 +282,7 @@ This cluster is an example of an **environmental unknown**, there are no clear h
 
 ## Adding contextual data to the unknowns
 
-For this part we will use the contextual data and taxonomy to get some context of the clusters we have a hit.
+For this part, we will use the contextual data and taxonomy to get some context of the clusters we have a hit.
 
 For this part we will use the code found here: \[[**R code**](https://raw.githubusercontent.com/genomewalker/EBAME4/master/r_tutorial/ebame4_r_tutorial.R)]\[[**Notebook**](https://htmlpreview.github.io/?https://raw.githubusercontent.com/genomewalker/EBAME4/master/r_tutorial/ebame4_r_tutorial.html)]
 
