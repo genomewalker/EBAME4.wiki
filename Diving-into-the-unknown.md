@@ -19,7 +19,7 @@ This sample was assembled and analysed with the **[MGnify pipeline](https://www.
 
 In total the pipeline identified 207,375 CDS and was able to assign a function to 122,456. The MGnify pipeline did a good job assigning a function to a 59% of the predicted CDS. What ca we do with the remaining 40%, this is a quite chunk of sequences that in most of the cases will be discarded. Let's see what we can do with those uncharacterised sequences.
 
-> Use the Appliance [**Marine Microbiome**](https://biosphere.france-bioinformatique.fr/catalogue/appliance/125/), and load the cloud flavour **ifb.m4.2xlarge** in ifb-core-cloud
+> Use the Appliance [**Marine Microbiome**](https://biosphere.france-bioinformatique.fr/catalogue/appliance/163/), and load the cloud flavour **ifb.m4.2xlarge** in ifb-core-cloud
 
 We will create a new folder for the tutorial where we will run all the analyses:
 
